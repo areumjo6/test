@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inho's Dolphin Diary - Study Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        marine: '#1a365d',
+                        coral: '#ff6b6b'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .correct-answer {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+        .wrong-answer {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .answer-explanation {
+            display: none;
+        }
+        .show-explanation .answer-explanation {
+            display: block;
+        }
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+            background-attachment: fixed;
+        }
+        .diary-date {
+            background: linear-gradient(90deg, #0369a1, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased py-8 px-4">
+
+    <!-- Header Section -->
+    <header class="max-w-4xl mx-auto mb-12 text-center">
+        <div class="inline-block animate-float mb-4">
+            <span class="bg-ocean-600 text-white px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase">English Reading Quiz</span>
+        </div>
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-marine mb-4">Inho's Dolphin Diary</h1>
+        <p class="text-ocean-800 max-w-xl mx-auto opacity-80">인호의 일기를 통해 돌고래 보호와 바다로의 귀환 이야기를 학습해 보세요.</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-12">
+
+        <!-- Question 1: Sentiment Change -->
+        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">01</span>
+                <h2 class="text-xl font-bold text-marine">다음 글에 드러난 'I'의 심경 변화로 가장 적절한 것은?</h2>
+            </div>
+            
+            <div class="bg-white/50 border border-ocean-100 rounded-2xl p-6 mb-6 italic text-slate-700 leading-relaxed">
+                <p class="mb-4 diary-date font-display font-bold text-lg">[APR 22]</p>
+                Today, Halla and Olle went back to the sea. There was a small ceremony, and all the members of Dolphin Lovers were there. The ceremony made us quite emotional. In fact, I cried a little. Now I cannot see Halla and Olle anymore! However, I was very happy at the same time. After 10 years of hard life in an aquarium, now all the sea is their home. “Live freely and happily ever after!” I shouted and waved goodbye to them.
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">① bored → excited</button>
+                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">② worried → relieved</button>
+                <button onclick="checkAnswer(this, 1, true)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">③ sentimental → delighted</button>
+                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">④ indifferent → curious</button>
+                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">⑤ angry → regretful</button>
+            </div>
+
+            <div id="expl-1" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
+                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">4월 22일 일기에서 필자는 돌고래들과 헤어지는 상황에서 눈물을 흘리며 감정적이 되었다가(emotional, cried), 동시에 돌고래들이 자유를 찾게 되어 매우 행복하다(happy)고 했습니다. 따라서 '감상적인(sentimental)'에서 '기뻐하는(delighted)'으로의 변화가 가장 적절합니다.</p>
+            </div>
+        </section>
+
+        <!-- Question 2: Grammar -->
+        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">02</span>
+                <h2 class="text-xl font-bold text-marine">다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?</h2>
+            </div>
+            
+            <div class="bg-marine text-blue-50 rounded-2xl p-6 mb-6 leading-relaxed">
+                <div class="mb-6">
+                    <p class="mb-2 font-display text-ocean-300 font-bold">[JAN 20]</p>
+                    <p>Many dolphins get sick or even die <span class="border-b-2 border-ocean-400">①<u>because of</u></span> plastic waste and fishing nets, so cleaning up beaches is important. There was a beach cleanup party today, and I took part in it. <span class="border-b-2 border-ocean-400">②<u>Cleaning</u></span> up the beach was not easy, but I enjoyed it. Oh, I saw Aunt Sumi there. She is also a member of Dolphin Lovers. What a small world!</p>
+                </div>
+                <div class="mb-6">
+                    <p class="mb-2 font-display text-ocean-300 font-bold">[FEB 14]</p>
+                    <p>This afternoon, I took part in a training class for Halla and Olle, two dolphins in an aquarium in Jeju-do. The latest project of Dolphin Lovers is to <span class="border-b-2 border-ocean-400">③<u>return</u></span> them to the sea. For this, Halla and Olle first need to learn some skills. They will need them to survive in the wild. I really wanted to be part of the project. Luckily, I got the chance. I just ran some errands in the training class today, but the experience made me so <span class="border-b-2 border-coral">④<u>excitedly</u></span>.</p>
+                </div>
+                <div>
+                    <p class="mb-2 font-display text-ocean-300 font-bold">[APR 22]</p>
+                    <p>Today, Halla and Olle went back to the sea. ... “Live <span class="border-b-2 border-ocean-400">⑤<u>freely</u></span> and happily ever after!” I shouted and waved goodbye to them.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">①</button>
+                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">②</button>
+                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">③</button>
+                <button onclick="checkAnswer(this, 2, true)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">④</button>
+                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">⑤</button>
+            </div>
+
+            <div id="expl-2" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
+                <h4 class="font-bold text-ocean-700 mb-2">💡 해설: ④ excitedly → excited</h4>
+                <p class="text-slate-600 text-sm leading-relaxed mb-3">'made me so excited' 구문에서 사역동사 make는 목적어(me) 뒤에 목적격 보어를 취합니다. 필자가 경험을 통해 흥분되는 감정을 느끼게 된 것이므로, 과거분사형 형용사인 excited를 써야 합니다. (excitedly는 부사라 보어 자리에 올 수 없습니다.)</p>
+                <ul class="text-xs text-slate-500 space-y-1">
+                    <li>• <strong>① because of:</strong> 뒤에 명사구(plastic waste...)가 오므로 적절함.</li>
+                    <li>• <strong>② Cleaning:</strong> 문장의 주어 역할을 하는 동명사로 적절함.</li>
+                    <li>• <strong>③ return:</strong> to부정사의 명사적 용법(보어)으로 적절함.</li>
+                    <li>• <strong>⑤ freely:</strong> 동사 Live를 수식하는 부사로, 뒤의 happily와 병렬 구조를 이루어 적절함.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Question 3: Content Consistency -->
+        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">03</span>
+                <h2 class="text-xl font-bold text-marine">Inho의 블로그 내용과 일치하지 않는 것은?</h2>
+            </div>
+            
+            <div class="space-y-3">
+                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">① Inho는 돌고래들이 멸종 위기에 처해 있다는 사실을 알고 NGO에 가입했다.</button>
+                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">② Inho는 해변 청소 모임에서 고모인 Sumi를 우연히 만났다.</button>
+                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">③ Dolphin Lovers의 최신 프로젝트는 수족관의 돌고래를 바다로 돌려보내는 것이다.</button>
+                <button onclick="checkAnswer(this, 3, true)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">④ Inho는 훈련 수업에서 돌고래들에게 직접 생존 기술을 가르쳤다.</button>
+                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">⑤ Halla와 Olle는 10년 동안 수족관 생활을 한 뒤 바다로 돌아갔다.</button>
+            </div>
+
+            <div id="expl-3" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
+                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">2월 14일 일기를 보면, Inho는 훈련 수업에서 단지 심부름을 했다(I just ran some errands)고 언급되어 있습니다. 직접 기술을 가르쳤다는 내용은 글의 내용과 일치하지 않습니다.</p>
+            </div>
+        </section>
+
+        <!-- Question 4: Sentence Insertion -->
+        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">04</span>
+                <h2 class="text-xl font-bold text-marine">글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?</h2>
+            </div>
+
+            <div class="bg-coral/10 border-2 border-dashed border-coral/30 text-coral-600 font-bold p-6 rounded-2xl mb-8 text-center text-lg">
+                "For this, Halla and Olle first need to learn some skills."
+            </div>
+            
+            <div class="bg-white/50 border border-ocean-100 rounded-2xl p-6 mb-6 leading-relaxed">
+                <p class="mb-4 diary-date font-display font-bold text-lg">[FEB 14]</p>
+                <p class="text-slate-700">
+                    This afternoon, I took part in a training class for Halla and Olle, two dolphins in an aquarium in Jeju-do. 
+                    <span class="mx-1 text-ocean-600 font-bold">( ① )</span> The latest project of Dolphin Lovers is to return them to the sea. 
+                    <span class="mx-1 text-ocean-600 font-bold">( ② )</span> They will need them to survive in the wild. 
+                    <span class="mx-1 text-ocean-600 font-bold">( ③ )</span> I really wanted to be part of the project. 
+                    <span class="mx-1 text-ocean-600 font-bold">( ④ )</span> Luckily, I got the chance. 
+                    <span class="mx-1 text-ocean-600 font-bold">( ⑤ )</span> I just ran some errands in the training class today, but the experience made me so excited.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">①</button>
+                <button onclick="checkAnswer(this, 4, true)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">②</button>
+                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">③</button>
+                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">④</button>
+                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">⑤</button>
+            </div>
+
+            <div id="expl-4" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
+                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">주어진 문장의 <strong>"For this"</strong>는 앞 문장의 '돌고래를 바다로 돌려보내는 프로젝트'를 가리킵니다. 또한, 주어진 문장에서 언급된 <strong>"learn some skills"</strong>는 뒤 문장의 <strong>"need them(skills)"</strong>으로 연결됩니다. 따라서 프로젝트 목표를 설명한 문장 뒤, 그리고 그 기술이 필요한 이유를 설명한 문장 앞인 ②번 위치가 가장 적절합니다.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function checkAnswer(btn, qNum, isCorrect) {
+            const container = btn.parentElement;
+            const buttons = container.querySelectorAll('button');
+            const explanation = document.getElementById('expl-' + qNum);
+            const section = container.closest('section');
+            
+            // Disable all buttons in this question
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-ocean-300', 'hover:bg-white/80');
+            });
+
+            // Mark the selected button
+            if (isCorrect) {
+                btn.classList.add('correct-answer');
+                btn.innerHTML += ' ✨';
+            } else {
+                btn.classList.add('wrong-answer');
+                // Highlight the correct one
+                // This is a simple implementation, in a real app you'd find the correct button based on data
+            }
+
+            // Show explanation
+            section.classList.add('show-explanation');
+            explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
