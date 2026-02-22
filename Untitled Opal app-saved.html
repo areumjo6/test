@@ -3,250 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inho's Dolphin Diary - Study Module</title>
+    <title>Vocabulary Master - Lesson 3 Test</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@300;500;700&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        ocean: {
+                        brand: {
                             50: '#f0f9ff',
                             100: '#e0f2fe',
                             200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
                             500: '#0ea5e9',
                             600: '#0284c7',
                             700: '#0369a1',
-                            800: '#075985',
                             900: '#0c4a6e',
                         },
-                        marine: '#1a365d',
-                        coral: '#ff6b6b'
+                        accent: '#6366f1',
                     },
                     fontFamily: {
-                        sans: ['Noto Sans KR', 'sans-serif'],
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
                         display: ['Outfit', 'sans-serif'],
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
+        body {
+            background: radial-gradient(circle at top right, #f8fafc, #eff6ff);
+            min-height: 100vh;
+            -webkit-print-color-adjust: exact;
+        }
         .glass-card {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
         }
-        .correct-answer {
-            background: #dcfce7;
-            border-color: #22c55e;
-            color: #166534;
+        .word-input {
+            border: none;
+            border-bottom: 2px solid #e2e8f0;
+            background: transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            outline: none;
         }
-        .wrong-answer {
-            background: #fee2e2;
-            border-color: #ef4444;
-            color: #991b1b;
+        .word-input:focus {
+            border-bottom-color: #0ea5e9;
+            transform: translateY(-1px);
         }
-        .answer-explanation {
-            display: none;
+        .answer-reveal {
+            transition: all 0.4s ease;
         }
-        .show-explanation .answer-explanation {
-            display: block;
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .glass-card { 
+                box-shadow: none; 
+                border: 1px solid #eee;
+                backdrop-filter: none;
+            }
+            .page-break { page-break-before: always; }
         }
-        body {
-            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
-            background-attachment: fixed;
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
         }
-        .diary-date {
-            background: linear-gradient(90deg, #0369a1, #0ea5e9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
         }
     </style>
 </head>
-<body class="font-sans text-slate-800 antialiased py-8 px-4">
+<body class="p-4 md:p-8 font-sans text-slate-800">
 
-    <!-- Header Section -->
-    <header class="max-w-4xl mx-auto mb-12 text-center">
-        <div class="inline-block animate-float mb-4">
-            <span class="bg-ocean-600 text-white px-4 py-1 rounded-full text-sm font-semibold tracking-wider uppercase">English Reading Quiz</span>
+    <div class="max-w-5xl mx-auto">
+        <!-- Header Section -->
+        <header class="mb-8 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6 no-print">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    Vocabulary Test • Lesson 3
+                </span>
+                <h1 class="text-4xl md:text-5xl font-extrabold font-display bg-clip-text text-transparent bg-gradient-to-r from-brand-700 to-accent mb-2">
+                    Lesson 3. Vocabulary Master
+                </h1>
+                <p class="text-slate-500 font-medium">Bicycle, Whiteout, & Webcam — 주요 단어 및 숙어</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="window.print()" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                    Print Sheet
+                </button>
+                <button id="toggleBtn" onclick="toggleAnswers()" class="px-5 py-2.5 bg-brand-600 rounded-xl font-bold text-white hover:bg-brand-700 transition-all flex items-center gap-2 shadow-lg shadow-brand-200">
+                    <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                    <span id="btnText">Show Answers</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Student Info -->
+        <div class="glass-card rounded-3xl p-6 mb-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold text-slate-400 ml-1">Class (반)</label>
+                <input type="text" class="w-full bg-white/50 border-none rounded-xl px-4 py-2 focus:ring-2 ring-brand-200 transition-all outline-none" placeholder="___">
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold text-slate-400 ml-1">No. (번호)</label>
+                <input type="text" class="w-full bg-white/50 border-none rounded-xl px-4 py-2 focus:ring-2 ring-brand-200 transition-all outline-none" placeholder="___">
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold text-slate-400 ml-1">Name (이름)</label>
+                <input type="text" class="w-full bg-white/50 border-none rounded-xl px-4 py-2 focus:ring-2 ring-brand-200 transition-all outline-none" placeholder="___">
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-bold text-slate-400 ml-1">Score (점수)</label>
+                <div class="w-full bg-brand-50 text-brand-700 font-bold border-none rounded-xl px-4 py-2 flex justify-between items-center">
+                    <span>-</span>
+                    <span class="text-slate-400">/ 28</span>
+                </div>
+            </div>
         </div>
-        <h1 class="font-display text-4xl md:text-5xl font-bold text-marine mb-4">Inho's Dolphin Diary</h1>
-        <p class="text-ocean-800 max-w-xl mx-auto opacity-80">인호의 일기를 통해 돌고래 보호와 바다로의 귀환 이야기를 학습해 보세요.</p>
-    </header>
 
-    <main class="max-w-4xl mx-auto space-y-12">
-
-        <!-- Question 1: Sentiment Change -->
-        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
-            <div class="flex items-center gap-3 mb-6">
-                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">01</span>
-                <h2 class="text-xl font-bold text-marine">다음 글에 드러난 'I'의 심경 변화로 가장 적절한 것은?</h2>
-            </div>
+        <!-- Main Test Content -->
+        <main class="glass-card rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-brand-100 rounded-full blur-3xl opacity-50"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-accent/10 rounded-full blur-3xl opacity-50"></div>
             
-            <div class="bg-white/50 border border-ocean-100 rounded-2xl p-6 mb-6 italic text-slate-700 leading-relaxed">
-                <p class="mb-4 diary-date font-display font-bold text-lg">[APR 22]</p>
-                Today, Halla and Olle went back to the sea. There was a small ceremony, and all the members of Dolphin Lovers were there. The ceremony made us quite emotional. In fact, I cried a little. Now I cannot see Halla and Olle anymore! However, I was very happy at the same time. After 10 years of hard life in an aquarium, now all the sea is their home. “Live freely and happily ever after!” I shouted and waved goodbye to them.
+            <div id="test-container" class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                <!-- Data injected here by JS -->
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">① bored → excited</button>
-                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">② worried → relieved</button>
-                <button onclick="checkAnswer(this, 1, true)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">③ sentimental → delighted</button>
-                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">④ indifferent → curious</button>
-                <button onclick="checkAnswer(this, 1, false)" class="p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">⑤ angry → regretful</button>
+            <div class="mt-16 pt-8 border-t border-slate-100 flex justify-between items-center no-print">
+                <p class="text-sm text-slate-400 font-medium italic">Type the English word for each Korean meaning.</p>
+                <button onclick="resetTest()" class="text-sm font-bold text-slate-400 hover:text-red-500 transition-colors uppercase tracking-widest flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    Clear all
+                </button>
             </div>
-
-            <div id="expl-1" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
-                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
-                <p class="text-slate-600 text-sm leading-relaxed">4월 22일 일기에서 필자는 돌고래들과 헤어지는 상황에서 눈물을 흘리며 감정적이 되었다가(emotional, cried), 동시에 돌고래들이 자유를 찾게 되어 매우 행복하다(happy)고 했습니다. 따라서 '감상적인(sentimental)'에서 '기뻐하는(delighted)'으로의 변화가 가장 적절합니다.</p>
-            </div>
-        </section>
-
-        <!-- Question 2: Grammar -->
-        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
-            <div class="flex items-center gap-3 mb-6">
-                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">02</span>
-                <h2 class="text-xl font-bold text-marine">다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?</h2>
-            </div>
-            
-            <div class="bg-marine text-blue-50 rounded-2xl p-6 mb-6 leading-relaxed">
-                <div class="mb-6">
-                    <p class="mb-2 font-display text-ocean-300 font-bold">[JAN 20]</p>
-                    <p>Many dolphins get sick or even die <span class="border-b-2 border-ocean-400">①<u>because of</u></span> plastic waste and fishing nets, so cleaning up beaches is important. There was a beach cleanup party today, and I took part in it. <span class="border-b-2 border-ocean-400">②<u>Cleaning</u></span> up the beach was not easy, but I enjoyed it. Oh, I saw Aunt Sumi there. She is also a member of Dolphin Lovers. What a small world!</p>
-                </div>
-                <div class="mb-6">
-                    <p class="mb-2 font-display text-ocean-300 font-bold">[FEB 14]</p>
-                    <p>This afternoon, I took part in a training class for Halla and Olle, two dolphins in an aquarium in Jeju-do. The latest project of Dolphin Lovers is to <span class="border-b-2 border-ocean-400">③<u>return</u></span> them to the sea. For this, Halla and Olle first need to learn some skills. They will need them to survive in the wild. I really wanted to be part of the project. Luckily, I got the chance. I just ran some errands in the training class today, but the experience made me so <span class="border-b-2 border-coral">④<u>excitedly</u></span>.</p>
-                </div>
-                <div>
-                    <p class="mb-2 font-display text-ocean-300 font-bold">[APR 22]</p>
-                    <p>Today, Halla and Olle went back to the sea. ... “Live <span class="border-b-2 border-ocean-400">⑤<u>freely</u></span> and happily ever after!” I shouted and waved goodbye to them.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
-                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">①</button>
-                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">②</button>
-                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">③</button>
-                <button onclick="checkAnswer(this, 2, true)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">④</button>
-                <button onclick="checkAnswer(this, 2, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">⑤</button>
-            </div>
-
-            <div id="expl-2" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
-                <h4 class="font-bold text-ocean-700 mb-2">💡 해설: ④ excitedly → excited</h4>
-                <p class="text-slate-600 text-sm leading-relaxed mb-3">'made me so excited' 구문에서 사역동사 make는 목적어(me) 뒤에 목적격 보어를 취합니다. 필자가 경험을 통해 흥분되는 감정을 느끼게 된 것이므로, 과거분사형 형용사인 excited를 써야 합니다. (excitedly는 부사라 보어 자리에 올 수 없습니다.)</p>
-                <ul class="text-xs text-slate-500 space-y-1">
-                    <li>• <strong>① because of:</strong> 뒤에 명사구(plastic waste...)가 오므로 적절함.</li>
-                    <li>• <strong>② Cleaning:</strong> 문장의 주어 역할을 하는 동명사로 적절함.</li>
-                    <li>• <strong>③ return:</strong> to부정사의 명사적 용법(보어)으로 적절함.</li>
-                    <li>• <strong>⑤ freely:</strong> 동사 Live를 수식하는 부사로, 뒤의 happily와 병렬 구조를 이루어 적절함.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Question 3: Content Consistency -->
-        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
-            <div class="flex items-center gap-3 mb-6">
-                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">03</span>
-                <h2 class="text-xl font-bold text-marine">Inho의 블로그 내용과 일치하지 않는 것은?</h2>
-            </div>
-            
-            <div class="space-y-3">
-                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">① Inho는 돌고래들이 멸종 위기에 처해 있다는 사실을 알고 NGO에 가입했다.</button>
-                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">② Inho는 해변 청소 모임에서 고모인 Sumi를 우연히 만났다.</button>
-                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">③ Dolphin Lovers의 최신 프로젝트는 수족관의 돌고래를 바다로 돌려보내는 것이다.</button>
-                <button onclick="checkAnswer(this, 3, true)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">④ Inho는 훈련 수업에서 돌고래들에게 직접 생존 기술을 가르쳤다.</button>
-                <button onclick="checkAnswer(this, 3, false)" class="w-full p-4 text-left border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80">⑤ Halla와 Olle는 10년 동안 수족관 생활을 한 뒤 바다로 돌아갔다.</button>
-            </div>
-
-            <div id="expl-3" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
-                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
-                <p class="text-slate-600 text-sm leading-relaxed">2월 14일 일기를 보면, Inho는 훈련 수업에서 단지 심부름을 했다(I just ran some errands)고 언급되어 있습니다. 직접 기술을 가르쳤다는 내용은 글의 내용과 일치하지 않습니다.</p>
-            </div>
-        </section>
-
-        <!-- Question 4: Sentence Insertion -->
-        <section class="glass-card rounded-3xl p-6 md:p-8 shadow-xl transition-all hover:shadow-2xl">
-            <div class="flex items-center gap-3 mb-6">
-                <span class="flex items-center justify-center w-10 h-10 bg-ocean-500 text-white rounded-xl font-bold font-display shadow-lg shadow-ocean-200">04</span>
-                <h2 class="text-xl font-bold text-marine">글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?</h2>
-            </div>
-
-            <div class="bg-coral/10 border-2 border-dashed border-coral/30 text-coral-600 font-bold p-6 rounded-2xl mb-8 text-center text-lg">
-                "For this, Halla and Olle first need to learn some skills."
-            </div>
-            
-            <div class="bg-white/50 border border-ocean-100 rounded-2xl p-6 mb-6 leading-relaxed">
-                <p class="mb-4 diary-date font-display font-bold text-lg">[FEB 14]</p>
-                <p class="text-slate-700">
-                    This afternoon, I took part in a training class for Halla and Olle, two dolphins in an aquarium in Jeju-do. 
-                    <span class="mx-1 text-ocean-600 font-bold">( ① )</span> The latest project of Dolphin Lovers is to return them to the sea. 
-                    <span class="mx-1 text-ocean-600 font-bold">( ② )</span> They will need them to survive in the wild. 
-                    <span class="mx-1 text-ocean-600 font-bold">( ③ )</span> I really wanted to be part of the project. 
-                    <span class="mx-1 text-ocean-600 font-bold">( ④ )</span> Luckily, I got the chance. 
-                    <span class="mx-1 text-ocean-600 font-bold">( ⑤ )</span> I just ran some errands in the training class today, but the experience made me so excited.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
-                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">①</button>
-                <button onclick="checkAnswer(this, 4, true)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">②</button>
-                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">③</button>
-                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">④</button>
-                <button onclick="checkAnswer(this, 4, false)" class="p-4 text-center border-2 border-ocean-50 rounded-xl transition-all hover:border-ocean-300 hover:bg-white/80 font-bold">⑤</button>
-            </div>
-
-            <div id="expl-4" class="answer-explanation mt-6 p-5 bg-ocean-50 rounded-2xl border border-ocean-200">
-                <h4 class="font-bold text-ocean-700 mb-2">💡 해설</h4>
-                <p class="text-slate-600 text-sm leading-relaxed">주어진 문장의 <strong>"For this"</strong>는 앞 문장의 '돌고래를 바다로 돌려보내는 프로젝트'를 가리킵니다. 또한, 주어진 문장에서 언급된 <strong>"learn some skills"</strong>는 뒤 문장의 <strong>"need them(skills)"</strong>으로 연결됩니다. 따라서 프로젝트 목표를 설명한 문장 뒤, 그리고 그 기술이 필요한 이유를 설명한 문장 앞인 ②번 위치가 가장 적절합니다.</p>
-            </div>
-        </section>
-
-    </main>
+        </main>
+    </div>
 
     <script>
-        function checkAnswer(btn, qNum, isCorrect) {
-            const container = btn.parentElement;
-            const buttons = container.querySelectorAll('button');
-            const explanation = document.getElementById('expl-' + qNum);
-            const section = container.closest('section');
-            
-            // Disable all buttons in this question
-            buttons.forEach(b => {
-                b.disabled = true;
-                b.classList.remove('hover:border-ocean-300', 'hover:bg-white/80');
+        const vocabData = [
+            // Bicycle
+            { en: "volcano", kr: "화산", cat: "Bicycle" },
+            { en: "explode", kr: "폭발하다", cat: "Bicycle" },
+            { en: "explosion", kr: "폭발", cat: "Bicycle" },
+            { en: "ash", kr: "재", cat: "Bicycle" },
+            { en: "crop", kr: "농작물", cat: "Bicycle" },
+            { en: "fail", kr: "(농사가) 잘못되다, 흉작이 들다", cat: "Bicycle" },
+            { en: "as a result", kr: "결과적으로", cat: "Bicycle" },
+            { en: "surprisingly", kr: "놀랍게도", cat: "Bicycle" },
+            { en: "invent", kr: "발명하다", cat: "Bicycle" },
+            { en: "pedal", kr: "페달", cat: "Bicycle" },
+            { en: "forward", kr: "앞으로", cat: "Bicycle" },
+            { en: "present-day", kr: "오늘날의, 현대의", cat: "Bicycle" },
+            // Whiteout
+            { en: "retype", kr: "다시 치다(타이핑하다)", cat: "Whiteout" },
+            { en: "mistake", kr: "실수", cat: "Whiteout" },
+            { en: "typist", kr: "타자수", cat: "Whiteout" },
+            { en: "solution", kr: "해결책", cat: "Whiteout" },
+            { en: "painter", kr: "도장공, 화가", cat: "Whiteout" },
+            { en: "correct", kr: "바로잡다, 수정하다", cat: "Whiteout" },
+            { en: "paint over", kr: "~ 위에 덧칠하다", cat: "Whiteout" },
+            { en: "notice", kr: "알아차리다", cat: "Whiteout" },
+            // Webcam
+            { en: "lab (laboratory)", kr: "실험실, 연구소", cat: "Webcam" },
+            { en: "disappointing", kr: "실망스러운", cat: "Webcam" },
+            { en: "trip", kr: "(짧은) 이동, 여행", cat: "Webcam" },
+            { en: "researcher", kr: "연구원", cat: "Webcam" },
+            { en: "set up", kr: "설치하다, 세우다", cat: "Webcam" },
+            { en: "special", kr: "특별한", cat: "Webcam" },
+            { en: "software", kr: "소프트웨어", cat: "Webcam" },
+            { en: "local network", kr: "로컬 네트워크(근거리 통신망)", cat: "Webcam" }
+        ];
+
+        let answersVisible = false;
+        const container = document.getElementById('test-container');
+
+        function initTest() {
+            container.innerHTML = '';
+            let currentCat = '';
+
+            vocabData.forEach((item, index) => {
+                // Category Header logic
+                if (item.cat !== currentCat) {
+                    currentCat = item.cat;
+                    const catTitle = document.createElement('div');
+                    catTitle.className = 'col-span-full mt-8 mb-2 flex items-center gap-4';
+                    catTitle.innerHTML = `
+                        <span class="text-xs font-black uppercase tracking-[0.2em] text-brand-500">${currentCat} Section</span>
+                        <div class="h-px bg-slate-100 flex-grow"></div>
+                    `;
+                    container.appendChild(catTitle);
+                }
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'group flex items-start gap-4 p-2 rounded-2xl transition-all duration-300 hover:bg-white/60';
+                itemDiv.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-xs font-bold text-slate-400 border border-slate-100 group-hover:bg-brand-500 group-hover:text-white group-hover:border-brand-500 transition-colors">
+                        ${index + 1}
+                    </div>
+                    <div class="flex-grow space-y-2">
+                        <p class="text-[15px] font-bold text-slate-700 leading-tight">${item.kr}</p>
+                        <div class="relative">
+                            <input type="text" class="word-input py-1 text-slate-900 font-medium" placeholder="Type answer...">
+                            <div class="answer-reveal hidden mt-1 text-sm font-bold text-brand-600">
+                                <span class="bg-brand-50 px-2 py-0.5 rounded-md border border-brand-100">${item.en}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
             });
 
-            // Mark the selected button
-            if (isCorrect) {
-                btn.classList.add('correct-answer');
-                btn.innerHTML += ' ✨';
-            } else {
-                btn.classList.add('wrong-answer');
-                // Highlight the correct one
-                // This is a simple implementation, in a real app you'd find the correct button based on data
-            }
-
-            // Show explanation
-            section.classList.add('show-explanation');
-            explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            // Add focus visual handlers
+            document.querySelectorAll('.word-input').forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.closest('.group').classList.add('bg-white');
+                });
+                input.addEventListener('blur', () => {
+                    input.closest('.group').classList.remove('bg-white');
+                });
+            });
         }
+
+        function toggleAnswers() {
+            answersVisible = !answersVisible;
+            const reveals = document.querySelectorAll('.answer-reveal');
+            const btnText = document.getElementById('btnText');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            reveals.forEach(el => {
+                if (answersVisible) {
+                    el.classList.remove('hidden');
+                    el.classList.add('animate-in', 'fade-in', 'slide-in-from-top-1');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            if (answersVisible) {
+                btnText.innerText = "Hide Answers";
+                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.882 9.882L5.146 5.147m3.351 3.351l2.123 2.123m4.24 4.241l2.123 2.123M18.854 18.853L14.61 14.61m1.42-1.42l4.512 4.512M21.542 12A10.05 10.05 0 0012 5c-1.396 0-2.716.284-3.918.798" />`;
+            } else {
+                btnText.innerText = "Show Answers";
+                eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />`;
+            }
+        }
+
+        function resetTest() {
+            if (confirm("모든 입력 내용을 지우시겠습니까? (Clear all entries?)")) {
+                document.querySelectorAll('.word-input').forEach(input => input.value = '');
+                if (answersVisible) toggleAnswers();
+            }
+        }
+
+        // Initialize on load
+        window.onload = initTest;
     </script>
 </body>
 </html>
